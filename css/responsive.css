@@ -1,0 +1,358 @@
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (MOBILE-FIRST)
+   Covers: 320-375px, 390-430px, 440-767px, 768-1023px,
+           1024-1279px, 1280-1599px, 1600-1920px+
+   ========================================================================== */
+
+/* Small phones (320px–375px): extra breathing room & tight header fit */
+@media (max-width: 375px) {
+  .brand-name {
+    font-size: 0.7rem;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
+  .lightbox-prev,
+  .lightbox-next {
+    position: fixed;
+    bottom: 1rem;
+    z-index: 1110;
+  }
+  .lightbox-prev {
+    left: 1rem;
+  }
+  .lightbox-next {
+    right: 1rem;
+  }
+}
+
+/* Medium mobile (440px–767px) */
+@media (min-width: 440px) {
+  .about-pillars {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .form-row-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablet Portrait & Landscape (768px–1023px) */
+@media (min-width: 768px) {
+  .hero-metrics-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .metric-item {
+    border-bottom: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 1.3rem 1.25rem;
+  }
+  .metric-item:nth-child(2n) {
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .metric-item:last-child {
+    border-right: none;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .company-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .legality-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Switch Project Experience from Mobile Cards -> Industrial Table */
+  .projects-table {
+    display: table;
+  }
+  .projects-cards {
+    display: none;
+  }
+
+  .toolbar-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .search-box {
+    max-width: 340px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+
+  .footer-bottom-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* ========================================================================
+     ORGANIZATIONAL CHART — TRUE DESKTOP HIERARCHY MATCHING 08.svg
+     DIREKTUR (top-left spine) ->
+       right arm: MANAJER OPERASI -> (ESTIMATOR/ENGINEERING + MANAJER KONSTRUKSI)
+       bottom horizontal bar off spine: HSE | ADMINISTRASI | AKUNTANSI
+     ======================================================================== */
+  .org-chart {
+    display: block;
+    max-width: 860px;
+    margin-inline: auto;
+  }
+
+  .org-top-row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+  }
+
+  .org-body-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    padding-left: 0;
+    margin-left: 0;
+    border-left: none;
+    align-items: start;
+  }
+
+  .org-spine-col {
+    display: block;
+    position: relative;
+    min-height: 100%;
+    height: 100%;
+  }
+
+  /* Main vertical spine centered under DIREKTUR (x = 110px) */
+  .org-spine-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2.5px;
+    background-color: var(--color-primary);
+    transform: translateX(-50%);
+  }
+
+  /* Horizontal arm branching right from spine to MANAJER OPERASI */
+  .org-spine-branch-arm {
+    position: absolute;
+    left: 50%;
+    top: 86px;
+    right: -88px;
+    height: 2.5px;
+    background-color: var(--color-primary);
+  }
+
+  .org-ops-branch {
+    padding-top: 28px;
+    padding-bottom: 36px;
+    gap: 0;
+    align-items: center;
+  }
+
+  .org-ops-parent {
+    width: 240px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .org-ops-parent::before {
+    display: none;
+  }
+
+  .org-ops-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 44px;
+    position: relative;
+  }
+
+  .org-ops-stem {
+    width: 2.5px;
+    height: 22px;
+    background-color: var(--color-primary);
+  }
+
+  .org-ops-bar {
+    position: relative;
+    width: 50%;
+    height: 22px;
+    border-top: 2.5px solid var(--color-primary);
+    border-left: 2.5px solid var(--color-primary);
+    border-right: 2.5px solid var(--color-primary);
+  }
+
+  .org-ops-children {
+    width: 100%;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    padding-left: 0;
+    margin-left: 0;
+    border-left: none;
+  }
+
+  .org-child-wrap::before {
+    display: none;
+  }
+
+  /* Bottom connector spanning from Spine (center of col 1) across 3 equal bottom nodes */
+  .org-bottom-connector {
+    display: block;
+    position: relative;
+    height: 30px;
+    margin-inline: calc((100% - 2rem) / 6);
+    border-top: 2.5px solid var(--color-primary);
+    border-left: 2.5px solid var(--color-primary);
+    border-right: 2.5px solid var(--color-primary);
+  }
+
+  /* Center vertical tick down to ADMINISTRASI */
+  .org-bottom-connector::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2.5px;
+    background-color: var(--color-primary);
+    transform: translateX(-50%);
+  }
+
+  /* Align top spine exactly with left edge of bottom connector */
+  .org-top-row,
+  .org-body-grid {
+    grid-template-columns: calc((100% - 2rem) / 3) 1fr;
+  }
+
+  .org-spine-branch-arm {
+    right: calc(-100% + 90px);
+    z-index: 0;
+  }
+
+  .org-bottom-row {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding-left: 0;
+    margin-left: 0;
+    border-left: none;
+  }
+
+  .org-bottom-item::before {
+    display: none;
+  }
+}
+
+/* Laptop / Desktop (1024px–1279px) */
+@media (min-width: 1024px) {
+  .primary-nav {
+    display: block;
+  }
+  .header-cta {
+    display: inline-flex;
+  }
+  .menu-toggle {
+    display: none;
+  }
+
+  .section-header-split {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 2.5rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3.25rem;
+  }
+
+  .hero-photo {
+    aspect-ratio: 4 / 4.6;
+  }
+
+  .about-layout {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3.25rem;
+  }
+
+  .about-photo-main img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .vm-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 2rem;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .company-info-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .legality-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .compro-banner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .compro-banner-actions {
+    flex-shrink: 0;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .contact-grid {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 2.5rem;
+  }
+}
+
+/* Large Desktop (1280px–1599px) */
+@media (min-width: 1280px) {
+  :root {
+    --container-max: 1280px;
+  }
+  .brand-name {
+    white-space: nowrap;
+  }
+  .nav-list {
+    gap: 0.45rem;
+  }
+  .nav-link {
+    font-size: 0.84rem;
+    padding: 0.5rem 0.82rem;
+  }
+}
+
+/* Ultra-Wide Desktop (1600px–1920px+) */
+@media (min-width: 1600px) {
+  :root {
+    --container-max: 1380px;
+  }
+  body {
+    font-size: 1.03rem;
+  }
+}

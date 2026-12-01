@@ -1,0 +1,91 @@
+/* ==========================================================================
+   ANIMATIONS & MOTION PREFERENCES
+   Progressive enhancement: elements start visible unless .js-ready is active
+   ========================================================================== */
+
+.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 580ms var(--ease-standard),
+    transform 580ms var(--ease-standard);
+  will-change: opacity, transform;
+}
+
+.js-ready .reveal.reveal-delay-1 {
+  transition-delay: 90ms;
+}
+
+.js-ready .reveal.reveal-delay-2 {
+  transition-delay: 170ms;
+}
+
+.js-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Lightbox subtle entrance */
+.lightbox.is-open .lightbox-backdrop {
+  animation: fadeIn 220ms var(--ease-standard) forwards;
+}
+
+.lightbox.is-open .lightbox-figure {
+  animation: scaleIn 260ms var(--ease-standard) forwards;
+}
+
+/* Gallery filter transition */
+.gallery-card.is-filtered-in {
+  animation: cardFadeUp 300ms var(--ease-standard) both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cardFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect user motion sensitivity */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js-ready .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
